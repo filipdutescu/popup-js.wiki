@@ -1,7 +1,7 @@
 # `popup-js` Documentation
 
 This page contains all the documentation of `popup-js`, a setup guide and code examples.
----
+****
 ### Table of Contents
 
 1. [Get Started](https://github.com/filipdutescu/popup-js/wiki/Docs#get-started)
@@ -100,11 +100,10 @@ The final result should look something like this:
 </script>
 ...
 ````
-
-## Optional Parameters  
+## Optional Parameters
 
 As shown in the previous section, `popup-js` offers out-of-the-box customising options, through the parameters of the `.popup(...)` function. All of those parameters are optional, with their default values available at _[Default Settings](https://github.com/filipdutescu/popup-js/wiki/Docs#default-settings)_.
----
+****
 **The two main parameters** you will _almost_ always use are `title: "..."` and `content: "..."`. They do what you would assume, set the title and content of the popup respectively. They receive `string` type values, so raw HTML can be sent and will be rendered with no problem. For example:
 ````html
 ...
@@ -195,3 +194,25 @@ $.fn.popup.defaults = {
 ````
 
 ## Customise
+
+Basic customisation is dealt with in section [Optional Parameters](https://github.com/filipdutescu/popup-js/wiki/Docs#optional-parameters). This covers how to customise `css` and the [default settings](https://github.com/filipdutescu/popup-js/wiki/Docs#default-settings) of `popup-js`.
+****
+All of the `popup-js` classes can be found in `$.fn.popup.defaults.styles.classes`. Here is the list of classes:
+````javascript
+classes: {
+            main: "popup", // class of the main element, the one which calls .popup()
+            hidden: "popup-hidden", // class for styling hidden popups
+            header: "popup-header", // class for popup header section
+            body: "popup-body", // class for the popup body section
+            controls: "popup-controls", // class for the popup controls section
+            control: "popup-ctrl", // class for individual popup controls
+        }
+````
+If you wanted to change any of those classes and/or default settings, you can do so by accessing the setting and giving it a new value, as such:
+````javascript
+$.fn.popup.defaults.hidden = false;
+$.fn.popup.defaults.header = false;
+
+$.fn.popup.defaults.styles.classes.body = "my-special-class";
+````
+#### Overwriting the default settings means losing them for _all_ popups!
