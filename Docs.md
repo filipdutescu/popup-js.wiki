@@ -3,6 +3,7 @@
 This page contains all the documentation of `popup-js`, a setup guide and code examples.
 ---
 ### Table of Contents
+
 1. [Get Started](https://github.com/filipdutescu/popup-js/wiki/Docs#get-started)
 2. [Initialise Popup](https://github.com/filipdutescu/popup-js/wiki/Docs#initialise-popup)
 3. [Optional Parameters](https://github.com/filipdutescu/popup-js/wiki/Docs#optional-parameters)
@@ -10,6 +11,7 @@ This page contains all the documentation of `popup-js`, a setup guide and code e
 5. [Customise](https://github.com/filipdutescu/popup-js/wiki/Docs#customise)
 ---
 ## Get Started
+
 The following intructions will provided the knowledge needed to import and implement `popup-js` into your project.
 
 This component is a `jQuery` plugin, thus needing it in order to work. You need to include `jQuery` in your `.html` head section, before importing `popup-js`. jQuery can be downloaded from their [download's page](https://jquery.com/download/) or imported from a CDN.
@@ -34,6 +36,7 @@ Once completed, download or get the URL of the `popup-js` files and include them
 To check if everything is imported properly, type into the browser console `$.fn.popup.defaults`. If it returns an object, everything is ready.
 
 ## Initialise Popup
+
 To initialise a basic popup, there are three steps.
 
 1. Add a block-level element which will become the popup and give it a unique identifier. For example:
@@ -98,7 +101,8 @@ The final result should look something like this:
 ...
 ````
 
-## Optional Parameters
+## Optional Parameters  
+
 As shown in the previous section, `popup-js` offers out-of-the-box customising options, through the parameters of the `.popup(...)` function. All of those parameters are optional, with their default values available at _[Default Settings](https://github.com/filipdutescu/popup-js/wiki/Docs#default-settings)_.
 ---
 **The two main parameters** you will _almost_ always use are `title: "..."` and `content: "..."`. They do what you would assume, set the title and content of the popup respectively. They receive `string` type values, so raw HTML can be sent and will be rendered with no problem. For example:
@@ -107,7 +111,7 @@ As shown in the previous section, `popup-js` offers out-of-the-box customising o
 <script type="text/javascript">
 	$("#my-popup").popup({
                 title: "<h3>My title</h3>", 
-                content: "<div class='content'>My content is <span style='font-style: italics;'>sooo</span> interesting.</div>",
+                content: "<div class='content'>My content is <span style='font-style: italics;'>sooo</span> interesting.</div>"
 	});
 </script>
 ...
@@ -151,8 +155,18 @@ controls: {
 </script>
 ````
 ---
+`popup-js` has a support for themes, which can be either different stylings or layouts (such as the _"modern"_ and _"classic"_ themes). Those can be changed using the `themes: ...` parameter. For example, if you wanted the close button to be in the lower part of the popup, the _"classic"_ theme does that for you.
+````html
+<script type="text/javascript">
+	$("#my-popup").popup({
+		theme: "classic"
+	});
+</script>
+````
+Currently supported themes are: `_"modern"_`, `_"classic"_`.
 
 ## Default Settings 
+
 `popup-js` has the following default settings which can be accessed and/or modify by using `$.fn.popup.defaults`:
 ````javascript
 $.fn.popup.defaults = {
