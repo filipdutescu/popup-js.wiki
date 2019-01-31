@@ -41,7 +41,7 @@ To check if everything is imported properly, type into the browser console `$.fn
 
 To initialise a basic popup, there are two steps.
 
-1. Contruct the popup by calling the `.popup()` function. This can be done in a external script file or in the `.html`.
+1. Construct the popup by calling the `.popup()` function. This can be done in a external script file or in the `.html`.
 Expanding the previous code, it would look like so:
 ````html
 ...
