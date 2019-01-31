@@ -14,7 +14,7 @@ This page contains all the documentation of `popup-js`, a setup guide and code e
 
 The following intructions will provided the knowledge needed to import and implement `popup-js` into your project.
 
-This component is a `jQuery` plugin, thus needing it in order to work. You need to include `jQuery` in your `.html` head section, before importing `popup-js`. jQuery can be downloaded from their [download's page](https://jquery.com/download/) or imported from a CDN.
+This component is a `jQuery` plugin, thus needing it in order to work. You need to include `jQuery` (min. version: 3.3.1) in your `.html` head section, before importing `popup-js`. jQuery can be downloaded from their [download's page](https://jquery.com/download/) or imported from a CDN.
 Either way, it needs to be included in the page as follows:
 ````html
 ...
@@ -37,20 +37,14 @@ To check if everything is imported properly, type into the browser console `$.fn
 
 ## Initialise Popup
 
-To initialise a basic popup, there are three steps.
+To initialise a basic popup, there are two steps.
 
-1. Add a block-level element which will become the popup and give it a unique identifier. For example:
-````html
-...
-<div id="my-popup"></div>
-...
-````
-2. Contruct the popup by calling the `.popup()` function. This can be done in a external script file or in the `.html`.
+1. Contruct the popup by calling the `.popup()` function. This can be done in a external script file or in the `.html`.
 Expanding the previous code, it would look like so:
 ````html
 ...
 <script type="text/javascript">
-	$("#my-popup").popup();
+	let myPopup = $().popup();
 </script>
 ...
 ````
@@ -58,23 +52,23 @@ In order for the popup to contain actual content, `.popup(...)` needs to have th
 ````html
 ...
 <script type="text/javascript">
-	$("#my-popup").popup({ title: "My title", content: "My content"});
+	let myPopup = $().popup({ title: "My title", content: "My content"});
 </script>
 ...
 ````
-3. To toggle the popup on, we need a trigger. This could be any element or even a method, provided the trigger calls `.togglePopup(id)`.
+2. To open the popup, we need a trigger. This could be any element or even a method, provided the trigger calls `.openPopup()` on the variable created before.
 Using the previous code and adding a `<button>` with an `onclick` attribute, we will implement the trigger:
 ````html
 ...
-<button onclick="togglePopup('#my-popup')">Click me</button>
+<button onclick="myPopup.openPopup()">Click me</button>
 ...
 ````
 ---
-To make the popup visible by default and non-closeable (making step 3. useless), the following can be passed as arguments, when calling `.popup()`:
+To make the popup visible by default and non-closeable, the following can be passed as arguments, when calling `.popup()`:
 ````html
 ...
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
                 title: "My title", 
                 content: "My content",
 		hidden: false,
@@ -89,12 +83,10 @@ To make the popup visible by default and non-closeable (making step 3. useless),
 The final result should look something like this:
 ````html
 ...
-<div id="my-popup"></div>
-
-<button onclick="togglePopup('#my-popup')">Open popup</button>
+<button onclick="myPopup.openPopup()">Open popup</button>
 
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
 		hidden: false
 	});
 </script>
@@ -108,7 +100,7 @@ As shown in the previous section, `popup-js` offers out-of-the-box customising o
 ````html
 ...
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
                 title: "<h3>My title</h3>", 
                 content: "<div class='content'>My content is <span style='font-style: italics;'>sooo</span> interesting.</div>"
 	});
@@ -119,7 +111,7 @@ As shown in the previous section, `popup-js` offers out-of-the-box customising o
 Another parameter you may run into occasionally is `hidden: ...`. This parameter is a boolean value (by default `true`), which tells the popup wether or not it should display by default.
 ````html
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
 		hidden: false
 	});
 </script>
@@ -128,7 +120,7 @@ The `controls: { ... }` parameter contains definitions for which popup controls 
 ````html
 ...
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
 		hidden: false,
 		controls: {
 			close: false
@@ -147,22 +139,23 @@ controls: {
 `header: ...` is another paramater that is a boolean value (default is `true`) which dictates wether or not the popup should have a header. Setting the value to `false` renders `title: ...` useless.
 ````html
 <script type="text/javascript">
-	$("#my-popup").popup({
+	let myPopup = $().popup({
 		title: "This won't show up",
                 header: false
 	});
 </script>
 ````
 ---
-`popup-js` has a support for themes, which can be either different stylings or layouts (such as the _"modern"_ and _"classic"_ themes). Those can be changed using the `themes: ...` parameter. For example, if you wanted the close button to be in the lower part of the popup, the _"classic"_ theme does that for you.
+`popup-js` has a support for themes, which can be either different stylings or layouts (such as the _"modern"_ and _"classic"_ layouts). Layouts can be changed using the `layout: ...` parameter. For example, if you wanted the close button to be in the lower part of the popup, the _"classic"_ layout does that for you.
 ````html
 <script type="text/javascript">
-	$("#my-popup").popup({
-		theme: "classic"
+	let myPopup = $().popup({
+		layout: "classic"
 	});
 </script>
 ````
-Currently supported themes are: `_"modern"_`, `_"classic"_`.
+Currently supported layouts are: `_"modern"_`, `_"classic"_`.
+For different styles, change the default `.css` classes, as shown in [Default Settings](https://github.com/filipdutescu/popup-js/wiki/Docs#default-settings).
 
 ## Default Settings 
 
@@ -175,19 +168,19 @@ $.fn.popup.defaults = {
     hidden: true,
     header: true,
     
-    theme: "modern",
+    layout: "modern",
     
     controls: {
         close: true
     },
     style: {
         classes: {
-            main: "popup",
-            hidden: "popup-hidden",
-            header: "popup-header",
-            body: "popup-body",
-            controls: "popup-controls",
-            control: "popup-ctrl",
+            main: "pu_popup",
+            hidden: "pu_popup-hidden",
+            header: "pu_popup-header",
+            body: "pu_popup-body",
+            controls: "pu_popup-controls",
+            control: "pu_popup-ctrl",
         }
     }
 };
@@ -200,12 +193,12 @@ Basic customisation is dealt with in section [Optional Parameters](https://githu
 All of the `popup-js` classes can be found in `$.fn.popup.defaults.styles.classes`. Here is the list of classes:
 ````javascript
 classes: {
-            main: "popup", // class of the main element, the one which calls .popup()
-            hidden: "popup-hidden", // class for styling hidden popups
-            header: "popup-header", // class for popup header section
-            body: "popup-body", // class for the popup body section
-            controls: "popup-controls", // class for the popup controls section
-            control: "popup-ctrl", // class for individual popup controls
+            main: "pu_popup", // class of the main element, the one which calls .popup()
+            hidden: "pu_popup-hidden", // class for styling hidden popups
+            header: "pu_popup-header", // class for popup header section
+            body: "pu_popup-body", // class for the popup body section
+            controls: "pu_popup-controls", // class for the popup controls section
+            control: "pu_popup-ctrl", // class for individual popup controls
         }
 ````
 If you wanted to change any of those classes and/or default settings, you can do so by accessing the setting and giving it a new value, as such:
