@@ -1,6 +1,8 @@
 # `popup-js` Documentation
 
 This page contains all the documentation of `popup-js`, a setup guide and code examples.
+
+A demo can be found [here](https://codepen.io/filipdutescu/pen/BMWBPO).
 ****
 ### Table of Contents
 
